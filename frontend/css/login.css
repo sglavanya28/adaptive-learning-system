@@ -1,0 +1,660 @@
+/* ============================================================
+   Adaptly Login — Modern Dark Split-Screen Theme
+   ============================================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  /* Core palette */
+  --bg-dark:        #0d0d14;
+  --bg-panel:       #12121e;
+  --bg-card:        #1a1a2e;
+  --bg-input:       #1f1f35;
+  --bg-input-hover: #252540;
+
+  --accent:         #7c5cfc;
+  --accent-soft:    #9b7fff;
+  --accent-dim:     rgba(124, 92, 252, 0.18);
+  --accent-glow:    rgba(124, 92, 252, 0.35);
+
+  --teal:           #00d4aa;
+  --teal-dim:       rgba(0, 212, 170, 0.15);
+
+  --text-primary:   #f0eeff;
+  --text-secondary: #9e9bbf;
+  --text-muted:     #5e5b80;
+  --text-label:     #c8c4f0;
+
+  --border:         rgba(124, 92, 252, 0.18);
+  --border-focus:   rgba(124, 92, 252, 0.6);
+
+  --white:          #ffffff;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body:    "DM Sans", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* Prevent body scroll on desktop */
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* ============================================================
+   PAGE GRID — fills 100% viewport, no scroll
+   ============================================================ */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ============================================================
+   LEFT PANEL — dark gradient brand panel
+   ============================================================ */
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vh, 48px) clamp(32px, 5vw, 60px);
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(124, 92, 252, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 212, 170, 0.15) 0%, transparent 50%),
+    linear-gradient(145deg, #0f0f1e 0%, #0d0d14 100%);
+}
+
+/* Grid overlay texture */
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124, 92, 252, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 92, 252, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+/* ---------- Intro content ---------- */
+.intro-content {
+  position: relative;
+  z-index: 2;
+}
+
+.intro-label {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--accent-soft);
+  margin-bottom: 20px;
+}
+
+.intro-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 3.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+}
+
+.intro-content h1 span {
+  background: linear-gradient(135deg, var(--accent-soft), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.intro-content > p {
+  margin-top: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 380px;
+}
+
+/* ---------- Preview card ---------- */
+.learning-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  max-width: 360px;
+}
+
+.preview-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-dim);
+  color: var(--accent-soft);
+  font-size: 24px;
+}
+
+.learning-preview h3 {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.learning-preview p {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ---------- Feature pills ---------- */
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  list-style: none;
+  max-width: 380px;
+}
+
+.feature-pills li {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(124, 92, 252, 0.07);
+}
+
+/* ---------- Footer ---------- */
+.intro-footer {
+  position: relative;
+  z-index: 2;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ---------- Decorative orbs ---------- */
+.decorative-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orb-one {
+  width: 300px;
+  height: 300px;
+  right: -120px;
+  top: 30%;
+  background: radial-gradient(circle, rgba(124, 92, 252, 0.12), transparent 70%);
+  border: 1px solid rgba(124, 92, 252, 0.08);
+}
+
+.orb-two {
+  width: 180px;
+  height: 180px;
+  right: -60px;
+  top: calc(30% + 60px);
+  background: radial-gradient(circle, rgba(0, 212, 170, 0.08), transparent 70%);
+  border: 1px solid rgba(0, 212, 170, 0.07);
+}
+
+/* ============================================================
+   RIGHT PANEL — form
+   ============================================================ */
+.form-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vh, 48px) clamp(28px, 6vw, 72px);
+  overflow-y: auto;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ---------- Mobile brand (hidden on desktop) ---------- */
+.mobile-brand {
+  display: none;
+}
+
+/* ---------- Form heading ---------- */
+.form-heading {
+  margin-bottom: 28px;
+}
+
+.form-eyebrow {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--accent-soft);
+}
+
+.form-heading h2 {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+}
+
+.form-heading > p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ---------- Form groups ---------- */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-label);
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-group input:hover {
+  background: var(--bg-input-hover);
+  border-color: rgba(124, 92, 252, 0.3);
+}
+
+.form-group input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+  background: var(--bg-input-hover);
+}
+
+.form-group input:focus-visible {
+  outline: none;
+}
+
+/* ---------- Label row (password) ---------- */
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label-row a {
+  margin-bottom: 8px;
+  color: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.label-row a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* ---------- Password toggle ---------- */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 70px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: var(--white);
+}
+
+.toggle-password:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.field-hint {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ---------- Field animations ---------- */
+#nameGroup, #confirmPasswordGroup {
+  animation: fieldAppear 0.25s ease;
+}
+
+@keyframes fieldAppear {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Submit button ---------- */
+.button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), #5a3ec8);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow:
+    0 4px 20px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 28px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 4px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
+.button-arrow {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- Form messages ---------- */
+.form-message {
+  min-height: 0;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+}
+
+.form-message:not(:empty) {
+  padding: 11px 14px;
+}
+
+.form-message.info {
+  border: 1px solid rgba(124, 92, 252, 0.3);
+  background: rgba(124, 92, 252, 0.1);
+  color: var(--accent-soft);
+}
+
+.form-message.success {
+  border: 1px solid rgba(0, 212, 170, 0.3);
+  background: rgba(0, 212, 170, 0.08);
+  color: var(--teal);
+}
+
+.form-message.error {
+  border: 1px solid rgba(255, 90, 90, 0.3);
+  background: rgba(255, 90, 90, 0.08);
+  color: #ff7777;
+}
+
+/* ---------- Divider ---------- */
+.form-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-divider span {
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.form-divider p {
+  color: var(--text-muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+/* ---------- Sign up link ---------- */
+.signup-text {
+  margin-top: 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.signup-text a {
+  margin-left: 4px;
+  color: var(--accent-soft);
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.signup-text a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* ---------- Security note ---------- */
+.security-note {
+  position: absolute;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.security-note span {
+  color: var(--teal);
+  font-size: 14px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .page {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow: auto; /* allow scroll on mobile */
+  }
+
+  .page {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .intro {
+    display: none; /* hide left panel on small screens */
+  }
+
+  .form-section {
+    min-height: 100vh;
+    border-left: none;
+    padding: 70px 24px 80px;
+    overflow-y: visible;
+  }
+
+  .mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+
+  .card {
+    max-width: 480px;
+  }
+
+  .form-heading h2 {
+    font-size: 30px;
+  }
+
+  .security-note {
+    position: static;
+    justify-content: center;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-section {
+    padding-inline: 18px;
+  }
+
+  .form-heading h2 {
+    font-size: 26px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

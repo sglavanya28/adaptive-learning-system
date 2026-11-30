@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d14" />
+  <title>Login | Adaptly</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+<main class="page">
+
+    <!-- Left: Brand and welcome section -->
+    <section class="intro">
+
+      <a href="index.html" class="brand" aria-label="Adaptly home">
+        <span class="brand-mark">a.</span>
+        <span>adaptly</span>
+      </a>
+
+      <div class="intro-content">
+        <span class="intro-label">
+          YOUR NEXT CHAPTER STARTS HERE
+        </span>
+
+        <h1>
+          Learn smarter.<br />
+          <span>Grow further.</span>
+        </h1>
+
+        <p>
+          Discover what you know, identify what you need to improve,
+          and follow a learning path designed around you.
+        </p>
+
+        <div class="learning-preview">
+          <div class="preview-icon">✳</div>
+
+          <div>
+            <h3>Your learning, your way.</h3>
+            <p>Understand your strengths. Work on your gaps.</p>
+          </div>
+        </div>
+
+        <ul class="feature-pills">
+          <li>🎯 Personalised paths</li>
+          <li>⚡ Instant feedback</li>
+          <li>📈 Track progress</li>
+        </ul>
+      </div>
+
+      <p class="intro-footer">
+        © 2026 Adaptly. Built for your growth.
+      </p>
+
+      <div class="decorative-orb orb-one"></div>
+      <div class="decorative-orb orb-two"></div>
+
+    </section>
+
+    <!-- Right: Authentication section -->
+    <section class="form-section">
+
+      <div class="card">
+
+        <!-- Mobile brand -->
+        <a href="index.html" class="mobile-brand" aria-label="Adaptly home">
+          <span class="brand-mark">a.</span>
+          <span>adaptly</span>
+        </a>
+
+        <!-- Dynamic heading -->
+        <div class="form-heading">
+          <span class="form-eyebrow" id="formEyebrow">
+            WELCOME BACK
+          </span>
+
+          <h2 id="formTitle">
+            Let's pick up<br />where you left off.
+          </h2>
+
+          <p id="formDescription">
+            Log in to continue your learning journey.
+          </p>
+        </div>
+
+        <!-- Authentication form -->
+        <form id="loginForm" novalidate>
+
+          <!-- Full name: registration only -->
+          <div class="form-group" id="nameGroup" hidden>
+            <label for="fullName">Full name</label>
+
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              minlength="2"
+              maxlength="80"
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="form-group" id="passwordGroup">
+            <div class="label-row">
+              <label for="password">Password</label>
+
+              <a href="#" id="forgotPassword">
+                Forgot password?
+              </a>
+            </div>
+
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+                aria-label="Show password"
+                aria-controls="password"
+              >
+                Show
+              </button>
+            </div>
+
+            <p class="field-hint" id="passwordHint" hidden>
+              Use at least 8 characters, including uppercase,
+              lowercase and a number.
+            </p>
+          </div>
+
+          <!-- Confirm password: registration only -->
+          <div class="form-group" id="confirmPasswordGroup" hidden>
+            <label for="confirmPassword">Confirm password</label>
+
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggleConfirmPassword"
+                aria-label="Show confirmation password"
+                aria-controls="confirmPassword"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="button"
+            id="submitButton"
+          >
+            <span id="submitButtonText">Log in to Adaptly</span>
+            <span class="button-arrow" id="buttonArrow">→</span>
+          </button>
+
+          <!-- Status and validation messages -->
+          <p
+            class="form-message"
+            id="formMessage"
+            aria-live="polite"
+            role="status"
+          ></p>
+
+        </form>
+
+        <!-- Divider -->
+        <div class="form-divider">
+          <span></span>
+          <p id="dividerText">YOUR JOURNEY CONTINUES HERE</p>
+          <span></span>
+        </div>
+
+        <!-- Switch between modes -->
+        <p class="signup-text" id="switchModeText">
+          New to Adaptly?
+          <a href="#" id="signupLink">Create an account</a>
+        </p>
+
+      </div>
+
+      <p class="security-note">
+        <span>✳</span>
+        A more personal way to learn and grow.
+      </p>
+
+    </section>
+  </main>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+      // ==========================================
+      // ELEMENTS
+      // ==========================================
+
+      const loginForm = document.getElementById("loginForm");
+
+      const fullName = document.getElementById("fullName");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirmPassword");
+
+      const nameGroup = document.getElementById("nameGroup");
+      const passwordGroup = document.getElementById("passwordGroup");
+      const confirmPasswordGroup =
+        document.getElementById("confirmPasswordGroup");
+
+      const passwordHint = document.getElementById("passwordHint");
+
+      const togglePassword = document.getElementById("togglePassword");
+      const toggleConfirmPassword =
+        document.getElementById("toggleConfirmPassword");
+
+      const formEyebrow = document.getElementById("formEyebrow");
+      const formTitle = document.getElementById("formTitle");
+      const formDescription = document.getElementById("formDescription");
+
+      const submitButton = document.getElementById("submitButton");
+      const submitButtonText =
+        document.getElementById("submitButtonText");
+
+      const formMessage = document.getElementById("formMessage");
+      const switchModeText = document.getElementById("switchModeText");
+      const dividerText = document.getElementById("dividerText");
+
+      const forgotPassword =
+        document.getElementById("forgotPassword");
+
+      // ==========================================
+      // CONFIGURATION
+      // ==========================================
+
+      const STORAGE_KEY = "adaptly_demo_accounts";
+
+      let mode = "login";
+
+      // ==========================================
+      // STORAGE
+      // ==========================================
+
+      function getAccounts() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+
+          if (!stored) return {};
+
+          const accounts = JSON.parse(stored);
+
+          if (
+            !accounts ||
+            typeof accounts !== "object" ||
+            Array.isArray(accounts)
+          ) {
+            return {};
+          }
+
+          return accounts;
+        } catch (error) {
+          throw new Error("Unable to read saved accounts.");
+        }
+      }
+
+      function saveAccounts(accounts) {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(accounts)
+        );
+      }
+
+      // ==========================================
+      // MESSAGES
+      // ==========================================
+
+      function showMessage(message, type = "info") {
+        formMessage.textContent = message;
+        formMessage.className = `form-message ${type}`;
+      }
+
+      function clearMessage() {
+        formMessage.textContent = "";
+        formMessage.className = "form-message";
+      }
+
+      // ==========================================
+      // PASSWORD VISIBILITY
+      // ==========================================
+
+      function setupPasswordToggle(input, button) {
+        button.addEventListener("click", () => {
+          const isHidden = input.type === "password";
+
+          input.type = isHidden ? "text" : "password";
+          button.textContent = isHidden ? "Hide" : "Show";
+
+          button.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+          );
+        });
+      }
+
+      setupPasswordToggle(passwordInput, togglePassword);
+
+      setupPasswordToggle(
+        confirmPassword,
+        toggleConfirmPassword
+      );
+
+      // ==========================================
+      // MODE SWITCHING
+      // ==========================================
+
+      function updateMode(nextMode) {
+        mode = nextMode;
+
+        loginForm.reset();
+        clearMessage();
+
+        // Reset password visibility
+        passwordInput.type = "password";
+        confirmPassword.type = "password";
+
+        togglePassword.textContent = "Show";
+        toggleConfirmPassword.textContent = "Show";
+
+        togglePassword.setAttribute("aria-label", "Show password");
+        toggleConfirmPassword.setAttribute(
+          "aria-label",
+          "Show confirmation password"
+        );
+
+        nameGroup.hidden = mode !== "signup";
+        confirmPasswordGroup.hidden = mode !== "signup";
+
+        passwordGroup.hidden = mode === "forgot";
+        passwordHint.hidden = mode !== "signup";
+
+        fullName.required = mode === "signup";
+        passwordInput.required = mode !== "forgot";
+        confirmPassword.required = mode === "signup";
+
+        passwordInput.autocomplete =
+          mode === "signup" ? "new-password" : "current-password";
+
+        // Heading and button content
+        if (mode === "login") {
+          formEyebrow.textContent = "WELCOME BACK";
+          formTitle.innerHTML =
+            "Let's pick up<br />where you left off.";
+
+          formDescription.textContent =
+            "Log in to continue your learning journey.";
+
+          submitButtonText.textContent = "Log in to Adaptly";
+
+          dividerText.textContent =
+            "YOUR JOURNEY CONTINUES HERE";
+
+          switchModeText.innerHTML =
+            'New to Adaptly? <a href="#" id="signupLink">Create an account</a>';
+
+          forgotPassword.hidden = false;
+
+        } else if (mode === "signup") {
+          formEyebrow.textContent = "GET STARTED";
+          formTitle.textContent = "Create your account.";
+
+          formDescription.textContent =
+            "Start building a learning path designed around you.";
+
+          submitButtonText.textContent = "Create account";
+
+          dividerText.textContent = "YOUR LEARNING STARTS HERE";
+
+          switchModeText.innerHTML =
+            'Already have an account? <a href="#" id="signupLink">Log in</a>';
+
+          forgotPassword.hidden = true;
+
+        } else {
+          formEyebrow.textContent = "ACCOUNT RECOVERY";
+          formTitle.textContent = "Forgot your password?";
+
+          formDescription.textContent =
+            "Enter the email address associated with your account.";
+
+          submitButtonText.textContent = "Check account";
+
+          dividerText.textContent = "ACCOUNT SUPPORT";
+
+          switchModeText.innerHTML =
+            'Remember your password? <a href="#" id="signupLink">Log in</a>';
+
+          forgotPassword.hidden = true;
+        }
+      }
+
+      switchModeText.addEventListener("click", event => {
+        const link = event.target.closest("#signupLink");
+
+        if (!link) return;
+
+        event.preventDefault();
+
+        if (mode === "login") {
+          updateMode("signup");
+        } else {
+          updateMode("login");
+        }
+      });
+
+      forgotPassword.addEventListener("click", event => {
+        event.preventDefault();
+        updateMode("forgot");
+      });
+
+      // ==========================================
+      // VALIDATION
+      // ==========================================
+
+      function validEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function validPassword(password) {
+        return (
+          password.length >= 8 &&
+          /[A-Z]/.test(password) &&
+          /[a-z]/.test(password) &&
+          /[0-9]/.test(password)
+        );
+      }
+
+      // ==========================================
+      // PASSWORD HASHING FOR DEMO ONLY
+      // ==========================================
+
+      async function hashPassword(password, salt) {
+        if (!window.crypto?.subtle) {
+          throw new Error(
+            "Secure hashing is unavailable. Run the project using localhost or HTTPS."
+          );
+        }
+
+        const encoded = new TextEncoder().encode(
+          salt + password
+        );
+
+        const result = await crypto.subtle.digest(
+          "SHA-256",
+          encoded
+        );
+
+        return Array.from(new Uint8Array(result))
+          .map(byte => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function createSalt() {
+        const bytes = crypto.getRandomValues(
+          new Uint8Array(16)
+        );
+
+        return Array.from(bytes)
+          .map(byte => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      // ==========================================
+      // FORM SUBMISSION
+      // ==========================================
+
+      loginForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        clearMessage();
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        if (!validEmail(email)) {
+          showMessage(
+            "Please enter a valid email address.",
+            "error"
+          );
+
+          emailInput.focus();
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButtonText.textContent = "Please wait...";
+
+        try {
+          const accounts = getAccounts();
+
+          // --------------------------------------
+          // CREATE ACCOUNT
+          // --------------------------------------
+
+          if (mode === "signup") {
+            const name = fullName.value.trim();
+
+            if (name.length < 2) {
+              showMessage(
+                "Please enter your full name using at least 2 characters.",
+                "error"
+              );
+              fullName.focus();
+              return;
+            }
+
+            if (!validPassword(password)) {
+              showMessage(
+                "Password must contain at least 8 characters, one uppercase letter, one lowercase letter and one number.",
+                "error"
+              );
+              passwordInput.focus();
+              return;
+            }
+
+            if (password !== confirmPassword.value) {
+              showMessage(
+                "Passwords do not match. Please enter the same password in both fields.",
+                "error"
+              );
+              confirmPassword.focus();
+              return;
+            }
+
+            if (accounts[email]) {
+              showMessage(
+                "An account with this email already exists. Please log in instead.",
+                "error"
+              );
+              emailInput.focus();
+              return;
+            }
+
+            const salt = createSalt();
+
+            const passwordHash = await hashPassword(
+              password,
+              salt
+            );
+
+            // Check again before saving.
+            // This does not replace server-side duplicate checks.
+            const latestAccounts = getAccounts();
+
+            if (latestAccounts[email]) {
+              showMessage(
+                "An account with this email already exists. Please log in instead.",
+                "error"
+              );
+              return;
+            }
+
+            latestAccounts[email] = {
+              name: name,
+              salt: salt,
+              passwordHash: passwordHash
+            };
+
+            saveAccounts(latestAccounts);
+
+            updateMode("login");
+            emailInput.value = email;
+
+            showMessage(
+              "Account created successfully! You can now log in with your email and password.",
+              "success"
+            );
+
+            return;
+          }
+
+          // --------------------------------------
+          // LOGIN
+          // --------------------------------------
+
+          if (mode === "login") {
+            const account = accounts[email];
+
+            if (!account) {
+              showMessage(
+                "No account found with this email. Please create an account first.",
+                "error"
+              );
+              emailInput.focus();
+              return;
+            }
+
+            if (
+              !account.salt ||
+              !account.passwordHash
+            ) {
+              showMessage(
+                "This saved account is invalid. Please create a new demo account.",
+                "error"
+              );
+              return;
+            }
+
+            const enteredHash = await hashPassword(
+              password,
+              account.salt
+            );
+
+            if (enteredHash !== account.passwordHash) {
+              showMessage(
+                "Incorrect password. Please check your password and try again.",
+                "error"
+              );
+              passwordInput.focus();
+              return;
+            }
+
+            sessionStorage.setItem("adaptly_logged_in", "true");
+            sessionStorage.setItem("adaptly_user_name", account.name || "");
+
+            showMessage(
+              "Login successful! Continuing to your learning overview...",
+              "success"
+            );
+
+            window.location.href = "step2.html";
+
+            return;
+          }
+
+          // --------------------------------------
+          // FORGOT PASSWORD
+          // --------------------------------------
+
+          if (mode === "forgot") {
+            const account = accounts[email];
+
+            if (!account) {
+              showMessage(
+                "No account was found with this email. Check the address or create an account.",
+                "error"
+              );
+              emailInput.focus();
+              return;
+            }
+
+            showMessage(
+              "Your account exists. To reset your password, connect an email-based password recovery service. Your password has not been changed.",
+              "info"
+            );
+          }
+
+        } catch (error) {
+          console.error("Adaptly authentication error:", error);
+
+          showMessage(
+            error.message ||
+              "Something went wrong. Please try again.",
+            "error"
+          );
+
+        } finally {
+          submitButton.disabled = false;
+
+          if (mode === "login") {
+            submitButtonText.textContent = "Log in to Adaptly";
+          } else if (mode === "signup") {
+            submitButtonText.textContent = "Create account";
+          } else {
+            submitButtonText.textContent = "Check account";
+          }
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf7fa" />
+  <meta name="description"
+    content="Adaptly helps students identify competency gaps and find their next learning step." />
+  <title>Adaptly — Learn What You Need Next</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    if (sessionStorage.getItem("adaptly_logged_in") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <script src="js/script.js" defer></script>
+  <script src="js/effects.js" defer></script>
+</head>
+
+<body>
+  <!-- BACKGROUND EFFECTS -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <div class="bg-blob b1"></div>
+    <div class="bg-blob b2"></div>
+    <div class="bg-blob b3"></div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container navbar">
+
+      <a class="brand" href="#top" aria-label="Adaptly home">
+        <span class="brand-mark">a.</span>
+        <span>adaptly</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#explore">Explore</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+      </nav>
+
+      <a href="dashboard.html" class="nav-cta">
+        Dashboard<span>→</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-sphere-scene" aria-hidden="true">
+        <div class="sphere-glow"></div>
+        <div class="hero-sphere"></div>
+        <div class="sphere-shadow"></div>
+      </div>
+
+
+
+      <div class="container hero-inner">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          A MORE PERSONAL WAY TO LEARN
+        </p>
+
+        <h1>
+          Learn what you need.<br />
+          <span>Not everything at once.</span>
+        </h1>
+
+        <p class="hero-description">
+          Discover your knowledge gaps, focus on the concepts
+          that matter, and follow a learning path built around you.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#get-started">
+            Find my learning path <span>↗</span>
+          </a>
+          <a class="button button-secondary" href="#how-it-works">
+            See how it works <span>↓</span>
+          </a>
+        </div>
+
+        <p class="hero-footnote">
+          <span class="footnote-star">✳</span>
+          Your skills. Your pace. Your next step.
+        </p>
+      </div>
+
+      <div class="container hero-bottom">
+        <span>BUILT AROUND YOUR UNDERSTANDING</span>
+        <span class="hero-bottom-line"></span>
+        <span>NOT JUST YOUR SCORE</span>
+      </div>
+    </section>
+
+    <!-- CONCEPT MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Arrays</span><span>Functions</span><span>Loops</span><span>Trees</span><span>Recursion</span><span>Graphs</span><span>Sorting</span><span>Pointers</span>
+        <span>Arrays</span><span>Functions</span><span>Loops</span><span>Trees</span><span>Recursion</span><span>Graphs</span><span>Sorting</span><span>Pointers</span>
+      </div>
+    </div>
+
+    <!-- AI LEARNING ORBIT -->
+    <section class="section-wrap explore-section" id="explore">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">01 — SEE THE CONNECTIONS</span>
+          <h2>Learning is connected.<br />Your path should be, too.</h2>
+          <p>
+            Every concept connects to another. Explore how
+            understanding one skill can make the next easier.
+          </p>
+        </div>
+
+        <div class="orbit-layout">
+          <div class="orbit-stage" id="orbitStage" aria-label="Interactive AI learning orbit">
+
+            <div class="orbit-grid" aria-hidden="true"></div>
+            <div class="orbit-halo" aria-hidden="true"></div>
+
+            <div class="orbit-ring orbit-ring-outer" aria-hidden="true">
+              <span class="orbit-ring-dot"></span>
+            </div>
+
+            <div class="orbit-ring orbit-ring-middle" aria-hidden="true">
+              <span class="orbit-ring-dot"></span>
+            </div>
+
+            <div class="orbit-core" aria-label="Adaptly learning AI">
+              <div class="orbit-core-glow" aria-hidden="true"></div>
+              <div class="orbit-core-inner">
+                <span class="orbit-ai-icon">✳</span>
+                <span class="orbit-ai-name">adaptly</span>
+                <span class="orbit-ai-caption">LEARNING AI</span>
+              </div>
+            </div>
+
+            <button class="orbit-node node-arrays" type="button" data-concept="arrays" aria-pressed="false">
+              <span class="orbit-node-icon">[ ]</span>
+              <span>Arrays</span>
+            </button>
+
+            <button class="orbit-node node-functions active" type="button" data-concept="functions" aria-pressed="true">
+              <span class="orbit-node-icon">ƒ</span>
+              <span>Functions</span>
+            </button>
+
+            <button class="orbit-node node-loops" type="button" data-concept="loops" aria-pressed="false">
+              <span class="orbit-node-icon">↻</span>
+              <span>Loops</span>
+            </button>
+
+            <button class="orbit-node node-trees" type="button" data-concept="trees" aria-pressed="false">
+              <span class="orbit-node-icon">⌘</span>
+              <span>Trees</span>
+            </button>
+
+            <button class="orbit-node node-recursion" type="button" data-concept="recursion" aria-pressed="false">
+              <span class="orbit-node-icon">∞</span>
+              <span>Recursion</span>
+            </button>
+
+            <div class="orbit-status">
+              <span class="orbit-status-dot"></span>
+              CONCEPTS CONNECTED
+            </div>
+          </div>
+
+          <aside class="orbit-insight" aria-live="polite">
+            <div class="orbit-insight-top">
+              <span class="orbit-insight-label">YOUR LEARNING NETWORK</span>
+              <span class="orbit-insight-number" id="orbitNumber">01 / 05</span>
+            </div>
+
+            <div class="orbit-insight-symbol" id="orbitSymbol">ƒ</div>
+            <p class="orbit-insight-kicker" id="orbitKicker">BUILDING BLOCK</p>
+            <h3 id="orbitTitle">Functions</h3>
+
+            <p class="orbit-insight-description" id="orbitDescription">
+              Functions help you organise reusable instructions.
+              Understanding them makes it easier to build larger programs.
+            </p>
+
+            <div class="orbit-connection-line"></div>
+
+            <span class="orbit-next-label">WHY IT MATTERS</span>
+            <p class="orbit-insight-note" id="orbitNote">
+              Functions can work with arrays, loops and other concepts.
+              Strengthening this foundation supports your next learning step.
+            </p>
+
+            <button class="orbit-next-button" id="orbitNext" type="button">
+              Explore next concept <span aria-hidden="true">↗</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-wrap process-section" id="how-it-works">
+      <div class="container">
+        <div class="process-heading">
+          <div class="section-heading compact-heading">
+            <span class="eyebrow">02 — A CLEARER WAY FORWARD</span>
+            <h2>From confusion<br />to clarity.</h2>
+          </div>
+          <p class="process-intro">
+            You don't need to study everything again.
+            You need to understand what is missing and what to do next.
+          </p>
+        </div>
+
+        <div class="process-list">
+          <article class="process-item">
+            <span class="process-number">01</span>
+            <div class="process-main">
+              <h3>Understand your starting point</h3>
+              <p>
+                Choose a learning domain or provide your own study
+                material to create a focused starting point.
+              </p>
+            </div>
+            <span class="process-symbol" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="process-item">
+            <span class="process-number">02</span>
+            <div class="process-main">
+              <h3>Find the concepts you need to strengthen</h3>
+              <p>
+                Assess individual concepts instead of relying only
+                on one overall score.
+              </p>
+            </div>
+            <span class="process-symbol" aria-hidden="true">⌕</span>
+          </article>
+
+          <article class="process-item">
+            <span class="process-number">03</span>
+            <div class="process-main">
+              <h3>Follow your next best learning step</h3>
+              <p>
+                Focus on weaker concepts, build prerequisite knowledge,
+                practise, and reassess your progress.
+              </p>
+            </div>
+            <span class="process-symbol" aria-hidden="true">✳</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section-wrap features-section" id="features">
+      <div class="container features-layout">
+        <div class="features-intro">
+          <span class="eyebrow">03 — MADE FOR YOUR PROGRESS</span>
+          <h2>Less guessing.<br />More meaningful learning.</h2>
+          <p>
+            A more focused way to learn that looks beyond marks
+            and helps you understand what to work on next.
+          </p>
+          <a class="text-link" href="#get-started">
+            Explore your learning path <span>↗</span>
+          </a>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature-row">
+            <span class="feature-icon" aria-hidden="true">◎</span>
+            <div>
+              <h3>Concept-level understanding</h3>
+              <p>See strengths and gaps across individual concepts, not just total marks.</p>
+            </div>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="feature-row">
+            <span class="feature-icon" aria-hidden="true">⌁</span>
+            <div>
+              <h3>Personalised learning sequence</h3>
+              <p>Build foundational knowledge before moving to more challenging topics.</p>
+            </div>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="feature-row">
+            <span class="feature-icon" aria-hidden="true">↻</span>
+            <div>
+              <h3>Continuous improvement</h3>
+              <p>Practise, reassess, and adapt your learning path as your understanding grows.</p>
+            </div>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET STARTED -->
+    <section class="section-wrap start-section" id="get-started">
+      <div class="container start-layout">
+        <div class="start-copy">
+          <span class="eyebrow">04 — YOUR NEXT STEP STARTS HERE</span>
+          <h2>Make your next<br />learning step count.</h2>
+          <p>
+            Start with a subject you want to understand or bring
+            your own material. Your learning journey begins with
+            knowing where you stand.
+          </p>
+
+          <div class="start-points">
+            <span><span class="start-check">✓</span> Focus on concepts, not just scores</span>
+            <span><span class="start-check">✓</span> Learn at your own pace</span>
+            <span><span class="start-check">✓</span> Know what to practise next</span>
+          </div>
+        </div>
+
+        <div class="start-panel">
+          <div class="start-panel-top">
+            <div>
+              <span class="panel-overline">GET STARTED</span>
+              <h3>Build your learning path</h3>
+            </div>
+            <span class="panel-spark" aria-hidden="true">✳</span>
+          </div>
+
+          <div class="start-tabs" role="tablist" aria-label="Choose learning input">
+            <button class="start-tab active" id="domainTab" type="button" role="tab" aria-selected="true"
+              aria-controls="domainPanel" data-mode="domain">
+              Choose a domain
+            </button>
+            <button class="start-tab" id="uploadTab" type="button" role="tab" aria-selected="false"
+              aria-controls="uploadPanel" data-mode="upload">
+              Upload material
+            </button>
+          </div>
+
+          <form id="learningForm" novalidate>
+            <div class="start-tab-panel" id="domainPanel" role="tabpanel">
+              <label for="domainSelect">What do you want to learn?</label>
+              <select id="domainSelect" name="domain">
+                <option value="">Select a learning domain</option>
+                <option value="programming">Programming fundamentals</option>
+                <option value="data-structures">Data structures and algorithms</option>
+                <option value="artificial-intelligence">Artificial intelligence</option>
+                <option value="data-science">Data science</option>
+                <option value="web-development">Web development</option>
+                <option value="aptitude">Quantitative aptitude</option>
+                <option value="custom">Other subject</option>
+              </select>
+              <p class="field-hint">
+                Choose a domain to begin with a focused assessment.
+              </p>
+            </div>
+
+            <div class="start-tab-panel" id="uploadPanel" role="tabpanel" hidden>
+              <label for="materialInput">Upload your study material</label>
+              <label class="upload-dropzone" for="materialInput">
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span class="upload-title">Choose a PDF or TXT file</span>
+                <span class="upload-subtitle">Select a file from your device</span>
+                <span class="upload-file-name" id="fileStatus">No file selected</span>
+              </label>
+              <input id="materialInput" name="material" type="file" accept=".pdf,.txt,application/pdf,text/plain" />
+              <p class="field-hint">
+                Prototype only: the selected file is not uploaded or analysed yet.
+              </p>
+            </div>
+
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+            <button class="button button-primary form-submit" type="submit">
+              Continue <span>↗</span>
+            </button>
+          </form>
+
+          <p class="panel-privacy">
+            <span aria-hidden="true">✳</span>
+            A prototype of your personalised learning experience
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark">a.</span>
+        <span>adaptly</span>
+      </a>
+
+      <p>Learn with direction. Grow with confidence.</p>
+
+      <a class="back-to-top" href="#top">
+        Back to top ↑
+      </a>
+
+      <span class="footer-year">© <span id="year"></span> Adaptly</span>
+    </div>
+  </footer>
+</body>
+
+</html>

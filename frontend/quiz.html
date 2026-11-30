@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5fc">
+  <title>Adaptly | Online Assessment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+<header class="exam-header">
+    <div class="header-left">
+      <a class="brand" href="dashboard.html" aria-label="Adaptly home">
+        <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>adaptly<span class="brand-dot">.</span></span>
+      </a>
+      <span class="header-divider"></span>
+      <div class="exam-heading">
+        <span class="exam-eyebrow">ONLINE ASSESSMENT</span>
+        <strong id="quizDomain">Programming Fundamentals</strong>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="exam-status">
+        <span class="status-dot"></span>
+        Assessment in progress
+      </div>
+      <div class="timer-box" id="timerBox">
+        <i class="fa-regular fa-clock"></i>
+        <div>
+          <span class="timer-caption">TIME LEFT</span>
+          <strong id="examTimer">15:00</strong>
+        </div>
+      </div>
+      <button class="header-submit" id="headerSubmit" type="button">
+        Submit test <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="exam-layout">
+    <aside class="question-sidebar" aria-label="Question navigation">
+      <div class="sidebar-title">
+        <div>
+          <span class="section-kicker">YOUR ASSESSMENT</span>
+          <h2>Question</h2>
+        </div>
+        <span class="question-total-badge" id="sidebarTotal">05</span>
+      </div>
+
+      <div class="question-stats">
+        <div class="stat-tile answered-tile">
+          <span class="stat-number" id="answeredCount">0</span>
+          <span class="stat-label">Answered</span>
+        </div>
+        <div class="stat-tile unanswered-tile">
+          <span class="stat-number" id="unansweredCount">5</span>
+          <span class="stat-label">Not answered</span>
+        </div>
+        <div class="stat-tile review-tile">
+          <span class="stat-number" id="reviewCount">0</span>
+          <span class="stat-label">Review</span>
+        </div>
+      </div>
+
+      <div class="palette-heading">
+        <h3>Question palette</h3>
+        <span>Jump to any question</span>
+      </div>
+
+      <div class="question-palette" id="questionNavPills" aria-label="Choose a question"></div>
+
+      <div class="palette-legend">
+        <div><span class="legend-square legend-answered"></span> Answered</div>
+        <div><span class="legend-square legend-unanswered"></span> Not answered</div>
+        <div><span class="legend-square legend-review"></span> Marked for review</div>
+        <div><span class="legend-square legend-current"></span> Current question</div>
+      </div>
+
+      <div class="sidebar-note">
+        <span class="note-icon"><i class="fa-regular fa-lightbulb"></i></span>
+        <p><strong>Take your time.</strong> Read each question carefully before choosing your answer.</p>
+      </div>
+
+      <a href="assessment.html" class="exit-link" id="exitAssessment">
+        <i class="fa-solid fa-arrow-left"></i> Exit assessment
+      </a>
+    </aside>
+
+    <section class="exam-main">
+      <div class="exam-main-top">
+        <div>
+          <div class="breadcrumb">Assessments <i class="fa-solid fa-chevron-right"></i> Initial diagnostic</div>
+        </div>
+        <div class="question-counter-card">
+          <span>QUESTION</span>
+          <strong><span id="currentQuestionNumber">01</span><small> / <span id="questionCount">05</span></small></strong>
+        </div>
+      </div>
+
+      <div class="question-progress-row">
+        <div class="question-progress-track">
+          <div class="question-progress-fill" id="quizProgressBar"></div>
+        </div>
+        <span id="progressLabel">Question 1 of 5</span>
+      </div>
+
+      <div id="quizMessage" class="loading-panel">
+        <span class="loading-spinner"></span>
+        <div>
+          <strong>Preparing your assessment</strong>
+          <p>Getting your questions ready...</p>
+        </div>
+      </div>
+
+      <form id="quizForm" class="question-form" hidden>
+        <div id="questionsContainer"></div>
+
+        <div class="question-actions">
+          <button class="action-button clear-button" id="clearResponse" type="button">
+            <i class="fa-solid fa-eraser"></i> Clear response
+          </button>
+          <button class="action-button review-button" id="markReview" type="button">
+            <i class="fa-regular fa-bookmark"></i> Mark for review
+          </button>
+        </div>
+
+        <div class="exam-navigation">
+          <button class="nav-button previous-button" id="previousQuestion" type="button" disabled>
+            <i class="fa-solid fa-arrow-left"></i> Previous
+          </button>
+          <span class="navigation-hint"><i class="fa-regular fa-keyboard"></i> Answer at your own pace</span>
+          <button class="nav-button next-button" id="nextQuestion" type="button">
+            Next question <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+
+      <section class="results-section" id="resultsSection" hidden>
+        <div class="results-heading-icon"><i class="fa-solid fa-chart-simple"></i></div>
+        <span class="section-kicker">ASSESSMENT COMPLETE</span>
+        <h2 id="resultsTitle">Your diagnostic results</h2>
+        <p id="resultsDescription">Here is an overview of your responses.</p>
+
+        <div class="score-card">
+          <div class="score-circle">
+            <strong id="scoreValue">0/5</strong>
+            <span>Correct</span>
+          </div>
+          <div class="score-details">
+            <span class="score-percent-pill" id="scorePercentPill">0% score</span>
+            <h3>Your starting point</h3>
+            <p>Your results are an initial indication, not a final judgement of your ability.</p>
+            <div class="score-track"><div id="scoreProgressBar"></div></div>
+          </div>
+        </div>
+
+        <div class="concept-results-heading">
+          <div>
+            <span class="section-kicker">CONCEPT BREAKDOWN</span>
+            <h3>What your answers tell us</h3>
+          </div>
+          <span class="concept-count"><span id="conceptsEvaluatedCount">0</span> concepts evaluated</span>
+        </div>
+
+        <div id="conceptResults" class="concept-results"></div>
+
+        <div class="targeted-callout">
+          <span class="targeted-icon"><i class="fa-solid fa-bullseye"></i></span>
+          <div>
+            <h3>Let's investigate potential gaps</h3>
+            <p id="targetedMessage">A targeted assessment can gather more evidence about concepts that may need practice.</p>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <a class="nav-button previous-button results-back" href="dashboard.html">
+            <i class="fa-solid fa-house"></i> Back to dashboard
+          </a>
+          <button class="nav-button next-button" id="validateGaps" type="button">
+            Continue to targeted assessment <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <footer class="exam-footer">
+        <span><i class="fa-solid fa-shield-halved"></i> Your progress is saved for this session</span>
+        <span>Powered by <strong>Adaptly AI</strong></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="confirmationModal" hidden>
+    <div class="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+      <div class="modal-icon" id="confirmationIcon"><i class="fa-solid fa-clipboard-check"></i></div>
+      <span class="section-kicker">SUBMIT ASSESSMENT</span>
+      <h2 id="confirmationTitle">Ready to submit?</h2>
+      <p id="confirmationText">Check your responses before submitting your assessment.</p>
+
+      <div class="submission-summary">
+        <div><span>Answered</span><strong id="modalAnswered">0</strong></div>
+        <div><span>Unanswered</span><strong id="modalUnanswered">5</strong></div>
+        <div><span>For review</span><strong id="modalReview">0</strong></div>
+      </div>
+
+      <p class="modal-warning" id="modalWarning">You can review your answers before submitting.</p>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-cancel" id="cancelAssessment">Return to test</button>
+        <button type="button" class="modal-confirm" id="startAssessment">Submit answers <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
+</body>
+</html>

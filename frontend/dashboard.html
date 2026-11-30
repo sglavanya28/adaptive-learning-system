@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf7fa">
+  <title>Adaptly — Your Learning Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="dashboard-layout">
+
+    <!-- SLEEK, NEAT SIDEBAR (MATCHING ASSESSMENT MODULE) -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Brand Logo -->
+      <a href="dashboard.html" class="brand">
+        <span class="brand-mark">a.</span>
+        <span>adaptly</span>
+        <span class="brand-tag">AI</span>
+      </a>
+
+      <!-- Section 1: Core Navigation -->
+      <div class="sidebar-section">
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="dashboard.html" class="nav-item active" aria-current="page">
+            <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+            <span class="nav-text">Home</span>
+            <span class="nav-active-pip"></span>
+          </a>
+
+          <a href="#learning-path" class="nav-item">
+            <span class="nav-icon"><i class="fa-solid fa-route"></i></span>
+            <span class="nav-text">Learning Path</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item">
+            <span class="nav-icon"><i class="fa-solid fa-crosshairs"></i></span>
+            <span class="nav-text">Assessments</span>
+          </a>
+
+          <a href="#concept-map" class="nav-item">
+            <span class="nav-icon"><i class="fa-solid fa-diagram-project"></i></span>
+            <span class="nav-text">Concept Map</span>
+          </a>
+
+          <a href="#my-progress" class="nav-item">
+            <span class="nav-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <span class="nav-text">My Progress</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Section 2: Resources & Settings -->
+      <div class="sidebar-section">
+        <p class="sidebar-label">RESOURCES</p>
+
+        <nav class="sidebar-nav" aria-label="Secondary navigation">
+          <a href="#resources" class="nav-item">
+            <span class="nav-icon"><i class="fa-solid fa-book-bookmark"></i></span>
+            <span class="nav-text">Study Library</span>
+          </a>
+
+          <a href="#settings" class="nav-item">
+            <span class="nav-icon"><i class="fa-solid fa-sliders"></i></span>
+            <span class="nav-text">Preferences</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sleek Daily Streak Mini-Card -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-top">
+          <span>Daily Goal</span>
+          <span class="streak-pill"><i class="fa-solid fa-fire"></i> 4 Days</span>
+        </div>
+        <div class="sidebar-card-bar">
+          <span class="sidebar-card-fill" style="width: 67%;"></span>
+        </div>
+        <p>10 more minutes today keeps your learning streak active!</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="home">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            class="menu-button"
+            id="menuButton"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <div class="breadcrumb">
+            My workspace <span>/</span> <strong id="crumbCurrent">Home</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="date-label" id="currentDate"></span>
+
+          <div class="profile-area">
+            <div class="top-avatar">G</div>
+            <span class="profile-name">Geetha Lakshmi</span>
+          </div>
+
+          <button
+            class="logout-button"
+            id="logoutButton"
+            type="button"
+            aria-label="Log out"
+            title="Log out"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- WELCOME HERO BANNER -->
+      <section class="welcome-section">
+        <div class="welcome-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            YOUR PERSONAL LEARNING SPACE
+          </div>
+
+          <h1>Welcome back, Geetha<span>.</span></h1>
+
+          <p>
+            Every learner has a unique trajectory. Discover your strengths,
+            target areas needing improvement, and unlock your personalized path.
+          </p>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="assessment.html" class="welcome-button">
+              <span>Start Competency Diagnostic</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#learning-path" class="welcome-button" style="background: rgba(255,255,255,0.85); color: var(--purple-dark); border-color: #d7c5ed;">
+              <span>View Learning Path</span>
+              <i class="fa-solid fa-route"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ambient Orbital Art -->
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-center">
+            <i class="fa-solid fa-graduation-cap" style="font-size: 28px;"></i>
+          </div>
+          <span class="art-star star-one">✦</span>
+          <span class="art-star star-two">✧</span>
+          <span class="art-dot dot-one"></span>
+          <span class="art-dot dot-two"></span>
+        </div>
+      </section>
+
+      <!-- FOUR SUMMARY METRIC CARDS -->
+      <section class="stats-grid" aria-label="Learning summary">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Concepts assessed</span>
+            <span class="stat-icon purple-icon"><i class="fa-solid fa-layer-group"></i></span>
+          </div>
+          <div class="stat-number">08</div>
+          <p class="stat-foot">
+            <span class="mini-dot purple-dot"></span>
+            Evaluated competencies
+          </p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Concepts mastered</span>
+            <span class="stat-icon lavender-icon"><i class="fa-solid fa-circle-check"></i></span>
+          </div>
+          <div class="stat-number">03</div>
+          <p class="stat-foot">
+            <span class="mini-dot lavender-dot"></span>
+            Proficient areas
+          </p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Needs practice</span>
+            <span class="stat-icon blush-icon"><i class="fa-solid fa-bullseye"></i></span>
+          </div>
+          <div class="stat-number">02</div>
+          <p class="stat-foot">
+            <span class="mini-dot blush-dot"></span>
+            Priority growth targets
+          </p>
+        </article>
+
+        <article class="stat-card streak-card">
+          <div class="stat-top">
+            <span class="stat-label">Learning streak</span>
+            <span class="stat-icon taupe-icon"><i class="fa-solid fa-fire"></i></span>
+          </div>
+          <div class="stat-number">04 <small>days</small></div>
+
+          <div class="streak-days" aria-label="Weekly activity">
+            <span class="day completed">M</span>
+            <span class="day completed">T</span>
+            <span class="day completed">W</span>
+            <span class="day today">T</span>
+            <span class="day">F</span>
+            <span class="day">S</span>
+            <span class="day">S</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- LEARNING PATH + CONCEPT MASTERY -->
+      <div class="dash-grid">
+
+        <section class="panel" id="learning-path" aria-labelledby="pathTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">YOUR NEXT BEST STEPS</p>
+              <h2 id="pathTitle">Learning path</h2>
+            </div>
+            <a class="panel-link" href="assessment.html">Reassess <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <ol class="path-steps">
+            <li class="path-step done">
+              <span class="step-num"><i class="fa-solid fa-check"></i></span>
+              <div>
+                <h3>Variables &amp; data types</h3>
+                <p>Foundation completed</p>
+              </div>
+              <span class="step-state">MASTERED</span>
+            </li>
+            <li class="path-step current">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Functions &amp; Scope</h3>
+                <p>62% understood · ~25 mins left</p>
+              </div>
+              <a class="mini-btn" href="assessment.html">Continue</a>
+            </li>
+            <li class="path-step">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Arrays &amp; Iteration</h3>
+                <p>Builds directly on functions</p>
+              </div>
+              <span class="step-state">UP NEXT</span>
+            </li>
+            <li class="path-step">
+              <span class="step-num">4</span>
+              <div>
+                <h3>Recursion &amp; Trees</h3>
+                <p>Priority concepts to strengthen</p>
+              </div>
+              <span class="step-state">LATER</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="panel" id="concept-map" aria-labelledby="conceptTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">CONCEPT-LEVEL VIEW</p>
+              <h2 id="conceptTitle">Concept mastery</h2>
+            </div>
+            <a class="panel-link" href="assessment.html">Test Gaps <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <ul class="concept-list">
+            <li class="concept-row"><span class="concept-name">Variables</span><div class="bar"><span class="fill high" style="--w:92%"></span></div><span class="concept-pct">92%</span></li>
+            <li class="concept-row"><span class="concept-name">Data types</span><div class="bar"><span class="fill high" style="--w:88%"></span></div><span class="concept-pct">88%</span></li>
+            <li class="concept-row"><span class="concept-name">Conditionals</span><div class="bar"><span class="fill high" style="--w:84%"></span></div><span class="concept-pct">84%</span></li>
+            <li class="concept-row"><span class="concept-name">Loops</span><div class="bar"><span class="fill" style="--w:68%"></span></div><span class="concept-pct">68%</span></li>
+            <li class="concept-row"><span class="concept-name">Functions</span><div class="bar"><span class="fill" style="--w:62%"></span></div><span class="concept-pct">62%</span></li>
+            <li class="concept-row"><span class="concept-name">Arrays</span><div class="bar"><span class="fill" style="--w:57%"></span></div><span class="concept-pct">57%</span></li>
+            <li class="concept-row"><span class="concept-name">Recursion</span><div class="bar"><span class="fill low" style="--w:38%"></span></div><span class="concept-pct">38%</span></li>
+            <li class="concept-row"><span class="concept-name">Trees</span><div class="bar"><span class="fill low" style="--w:31%"></span></div><span class="concept-pct">31%</span></li>
+          </ul>
+
+          <div class="legend">
+            <span><i class="mini-dot purple-dot"></i> Mastered</span>
+            <span><i class="mini-dot lavender-dot"></i> In progress</span>
+            <span><i class="mini-dot blush-dot"></i> Needs improvement</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- PROGRESS + PRIORITY -->
+      <div class="dash-grid" id="my-progress">
+
+        <section class="panel" aria-labelledby="weekTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">MY PROGRESS</p>
+              <h2 id="weekTitle">This week's activity</h2>
+            </div>
+          </div>
+
+          <div class="week-chart" role="img" aria-label="Minutes studied per day: Monday 25, Tuesday 40, Wednesday 30, Thursday 20, Friday to Sunday none yet">
+            <div class="week-col"><span class="week-min">25</span><span class="week-bar" style="--h:62%"></span><span class="week-day">M</span></div>
+            <div class="week-col"><span class="week-min">40</span><span class="week-bar" style="--h:100%"></span><span class="week-day">T</span></div>
+            <div class="week-col"><span class="week-min">30</span><span class="week-bar" style="--h:75%"></span><span class="week-day">W</span></div>
+            <div class="week-col"><span class="week-min">20</span><span class="week-bar today" style="--h:50%"></span><span class="week-day">T</span></div>
+            <div class="week-col"><span class="week-min">–</span><span class="week-bar empty" style="--h:6%"></span><span class="week-day">F</span></div>
+            <div class="week-col"><span class="week-min">–</span><span class="week-bar empty" style="--h:6%"></span><span class="week-day">S</span></div>
+            <div class="week-col"><span class="week-min">–</span><span class="week-bar empty" style="--h:6%"></span><span class="week-day">S</span></div>
+          </div>
+
+          <p class="week-total"><strong>115 minutes</strong> studied so far this week</p>
+        </section>
+
+        <section class="panel" aria-labelledby="priorityTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">FOCUS AREAS</p>
+              <h2 id="priorityTitle">Priority concepts</h2>
+            </div>
+          </div>
+
+          <div class="priority-list">
+            <div class="priority-item">
+              <span class="priority-icon"><i class="fa-solid fa-code-merge"></i></span>
+              <div>
+                <h3>Recursion</h3>
+                <p>38% · Recommended prerequisite: Functions</p>
+              </div>
+              <a class="mini-btn" href="assessment.html">Diagnostic</a>
+            </div>
+            <div class="priority-item">
+              <span class="priority-icon"><i class="fa-solid fa-sitemap"></i></span>
+              <div>
+                <h3>Trees &amp; Hierarchies</h3>
+                <p>31% · Recommended prerequisite: Recursion</p>
+              </div>
+              <a class="mini-btn" href="assessment.html">Diagnostic</a>
+            </div>
+          </div>
+
+          <p class="tip"><strong>Adaptive Recommendation:</strong> Strengthening Functions will make both of these significantly easier.</p>
+        </section>
+      </div>
+
+      <!-- RESOURCES -->
+      <section class="panel section-gap" id="resources" aria-labelledby="resTitle">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">RECOMMENDED FOR YOU</p>
+            <h2 id="resTitle">Resources</h2>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <a class="resource-card" href="assessment.html">
+            <span class="resource-icon"><i class="fa-solid fa-book-open"></i></span>
+            <span class="resource-type">ARTICLE · 8 MIN</span>
+            <h3>Functions, explained visually</h3>
+            <p>Close your Functions gap with worked examples and interactive diagrams.</p>
+          </a>
+          <a class="resource-card" href="assessment.html">
+            <span class="resource-icon"><i class="fa-solid fa-play"></i></span>
+            <span class="resource-type">VIDEO · 12 MIN</span>
+            <h3>Recursion step by step</h3>
+            <p>Follow the call stack and stack frames one execution step at a time.</p>
+          </a>
+          <a class="resource-card" href="assessment.html">
+            <span class="resource-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+            <span class="resource-type">DIAGNOSTIC · 10 QUESTIONS</span>
+            <h3>Arrays practice set</h3>
+            <p>Reinforce what you know with real-time adaptive feedback.</p>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("currentDate").textContent =
+      new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(new Date());
+
+    const sidebar = document.getElementById("sidebar");
+    const menuButton = document.getElementById("menuButton");
+
+    if (menuButton && sidebar) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = sidebar.classList.toggle("sidebar-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    document.addEventListener("click", event => {
+      if (
+        window.innerWidth <= 760 &&
+        sidebar.classList.contains("sidebar-open") &&
+        !sidebar.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        sidebar.classList.remove("sidebar-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const logoutBtn = document.getElementById("logoutButton");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("adaptly_logged_in");
+        window.location.href = "index.html";
+      });
+    }
+
+    const spyTargets = ["learning-path", "concept-map", "my-progress", "resources"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    function setActive(id, label) {
+      document.querySelectorAll(".sidebar-nav a.nav-item").forEach(item => {
+        const href = item.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          item.classList.toggle("active", href === "#" + id);
+        } else if (href === "dashboard.html" && id === "home") {
+          item.classList.add("active");
+        }
+      });
+      const crumb = document.getElementById("crumbCurrent");
+      if (crumb) crumb.textContent = label;
+    }
+
+    const labels = {
+      home: "Home",
+      "learning-path": "Learning Path",
+      "concept-map": "Concept Map",
+      "my-progress": "My Progress",
+      resources: "Resources"
+    };
+
+    function onScroll() {
+      let current = "home";
+      spyTargets.forEach(el => {
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = el.id;
+      });
+      setActive(current, labels[current]);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+  </script>
+</body>
+</html>
