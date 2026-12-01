@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +12,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/quiz.css">
+  <script src="js/adaptly-user.js"></script>
+  <script>
+    AdaptlyUser.requireAuth("index.html");
+  </script>
   <script src="js/quiz.js" defer></script>
 </head>
+
 <body>
-<header class="exam-header">
+  <header class="exam-header">
     <div class="header-left">
       <a class="brand" href="dashboard.html" aria-label="Adaptly home">
         <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
@@ -101,7 +107,8 @@
         </div>
         <div class="question-counter-card">
           <span>QUESTION</span>
-          <strong><span id="currentQuestionNumber">01</span><small> / <span id="questionCount">05</span></small></strong>
+          <strong><span id="currentQuestionNumber">01</span><small> / <span
+                id="questionCount">05</span></small></strong>
         </div>
       </div>
 
@@ -158,7 +165,9 @@
             <span class="score-percent-pill" id="scorePercentPill">0% score</span>
             <h3>Your starting point</h3>
             <p>Your results are an initial indication, not a final judgement of your ability.</p>
-            <div class="score-track"><div id="scoreProgressBar"></div></div>
+            <div class="score-track">
+              <div id="scoreProgressBar"></div>
+            </div>
           </div>
         </div>
 
@@ -176,7 +185,8 @@
           <span class="targeted-icon"><i class="fa-solid fa-bullseye"></i></span>
           <div>
             <h3>Let's investigate potential gaps</h3>
-            <p id="targetedMessage">A targeted assessment can gather more evidence about concepts that may need practice.</p>
+            <p id="targetedMessage">A targeted assessment can gather more evidence about concepts that may need
+              practice.</p>
           </div>
         </div>
 
@@ -214,11 +224,13 @@
 
       <div class="modal-actions">
         <button type="button" class="modal-cancel" id="cancelAssessment">Return to test</button>
-        <button type="button" class="modal-confirm" id="startAssessment">Submit answers <i class="fa-solid fa-arrow-right"></i></button>
+        <button type="button" class="modal-confirm" id="startAssessment">Submit answers <i
+            class="fa-solid fa-arrow-right"></i></button>
       </div>
     </div>
   </div>
 
   <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
 </body>
+
 </html>

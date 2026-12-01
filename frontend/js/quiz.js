@@ -735,6 +735,27 @@ document.addEventListener("DOMContentLoaded", () => {
           }))
         })
       );
+      if (typeof AdaptlyUser !== "undefined") {
+        const conceptBreakdown = Object.entries(results.conceptMap).map(([name, res]) => ({
+          name,
+          correct: res.correct,
+          total: res.total,
+          pct: res.total ? Math.round((res.correct / res.total) * 100) : 0
+        }));
+
+        AdaptlyUser.saveAssessmentResult({
+          topic: domainTitle,
+          score: results.correct,
+          total: questions.length,
+          pct: results.percentage,
+          conceptBreakdown,
+          timestamp: new Date().toISOString()
+        });
+
+        const elapsedSeconds = Math.max(60, (15 * 60) - (typeof remainingSeconds === "number" ? remainingSeconds : 0));
+        const minutesSpent = Math.max(1, Math.round(elapsedSeconds / 60));
+        AdaptlyUser.addStudyMinutes(minutesSpent);
+      }
     } catch (error) {
       console.warn("Could not save assessment results.", error);
     }

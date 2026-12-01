@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/assessment.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="js/adaptly-user.js"></script>
+  <script>
+    AdaptlyUser.requireAuth("index.html");
+  </script>
 </head>
 <body>
 <div class="dashboard-layout">
@@ -79,7 +83,7 @@
     <div class="sidebar-card">
       <div class="sidebar-card-top">
         <span>Daily Goal</span>
-        <span class="streak-pill"><i class="fa-solid fa-fire"></i> 4 Days</span>
+        <span class="streak-pill"><i class="fa-solid fa-fire"></i> <span id="sidebarStreakDays">0</span> Days</span>
       </div>
       <div class="sidebar-card-bar">
         <span class="sidebar-card-fill"></span>
@@ -110,8 +114,8 @@
         <span class="date-label" id="currentDate"></span>
 
         <div class="profile-area">
-          <div class="top-avatar">G</div>
-          <span class="profile-name">Geetha Lakshmi</span>
+          <div class="top-avatar" id="topAvatar">?</div>
+          <span class="profile-name" id="profileName">Loading…</span>
         </div>
 
         <button class="logout-button" id="logoutButton"
@@ -701,10 +705,21 @@
   const logoutButton = document.getElementById("logoutButton");
   if (logoutButton) {
     logoutButton.addEventListener("click", () => {
-      sessionStorage.removeItem("adaptly_logged_in");
-      window.location.href = "index.html";
+      AdaptlyUser.logout("index.html");
     });
   }
+
+  (function populateAssessmentUser() {
+    const userData = AdaptlyUser.getOrInitData();
+    const fullName = (userData.name || AdaptlyUser.currentName() || "Learner").trim();
+    const initial = fullName.charAt(0).toUpperCase() || "L";
+    const topAvatar = document.getElementById("topAvatar");
+    const profileName = document.getElementById("profileName");
+    const sidebarStreakDays = document.getElementById("sidebarStreakDays");
+    if (topAvatar) topAvatar.textContent = initial;
+    if (profileName) profileName.textContent = fullName;
+    if (sidebarStreakDays) sidebarStreakDays.textContent = userData.streakDays || 0;
+  })();
 </script>
 <script src="js/assessment.js"></script>
 </body>

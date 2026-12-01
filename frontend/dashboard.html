@@ -1,485 +1,446 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#faf7fa">
-  <title>Adaptly — Your Learning Dashboard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf7fa" />
+  <title>Adaptly — Dashboard</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/app-shell.css?v=2" />
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/adaptly-user.js"></script>
+  <script>
+    AdaptlyUser.requireAuth("index.html");
+  </script>
+  <script src="js/adaptly-shell.js" defer></script>
 </head>
 <body>
-<div class="dashboard-layout">
+  <div class="dashboard-layout">
+    <!-- Consistent 12-item Sidebar + Current Learning -->
+    <aside class="sidebar" id="sidebar"></aside>
 
-    <!-- SLEEK, NEAT SIDEBAR (MATCHING ASSESSMENT MODULE) -->
-    <aside class="sidebar" id="sidebar">
-      <!-- Brand Logo -->
-      <a href="dashboard.html" class="brand">
-        <span class="brand-mark">a.</span>
-        <span>adaptly</span>
-        <span class="brand-tag">AI</span>
-      </a>
-
-      <!-- Section 1: Core Navigation -->
-      <div class="sidebar-section">
-        <p class="sidebar-label">WORKSPACE</p>
-
-        <nav class="sidebar-nav" aria-label="Main navigation">
-          <a href="dashboard.html" class="nav-item active" aria-current="page">
-            <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
-            <span class="nav-text">Home</span>
-            <span class="nav-active-pip"></span>
-          </a>
-
-          <a href="#learning-path" class="nav-item">
-            <span class="nav-icon"><i class="fa-solid fa-route"></i></span>
-            <span class="nav-text">Learning Path</span>
-          </a>
-
-          <a href="assessment.html" class="nav-item">
-            <span class="nav-icon"><i class="fa-solid fa-crosshairs"></i></span>
-            <span class="nav-text">Assessments</span>
-          </a>
-
-          <a href="#concept-map" class="nav-item">
-            <span class="nav-icon"><i class="fa-solid fa-diagram-project"></i></span>
-            <span class="nav-text">Concept Map</span>
-          </a>
-
-          <a href="#my-progress" class="nav-item">
-            <span class="nav-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
-            <span class="nav-text">My Progress</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Section 2: Resources & Settings -->
-      <div class="sidebar-section">
-        <p class="sidebar-label">RESOURCES</p>
-
-        <nav class="sidebar-nav" aria-label="Secondary navigation">
-          <a href="#resources" class="nav-item">
-            <span class="nav-icon"><i class="fa-solid fa-book-bookmark"></i></span>
-            <span class="nav-text">Study Library</span>
-          </a>
-
-          <a href="#settings" class="nav-item">
-            <span class="nav-icon"><i class="fa-solid fa-sliders"></i></span>
-            <span class="nav-text">Preferences</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Sleek Daily Streak Mini-Card -->
-      <div class="sidebar-card">
-        <div class="sidebar-card-top">
-          <span>Daily Goal</span>
-          <span class="streak-pill"><i class="fa-solid fa-fire"></i> 4 Days</span>
-        </div>
-        <div class="sidebar-card-bar">
-          <span class="sidebar-card-fill" style="width: 67%;"></span>
-        </div>
-        <p>10 more minutes today keeps your learning streak active!</p>
-      </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
+    <!-- Main Content -->
     <main class="main-content" id="home">
-
-      <!-- TOP BAR -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button
-            class="menu-button"
-            id="menuButton"
-            type="button"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            aria-controls="sidebar"
-          >
-            <i class="fa-solid fa-bars"></i>
-          </button>
-
-          <div class="breadcrumb">
-            My workspace <span>/</span> <strong id="crumbCurrent">Home</strong>
-          </div>
-        </div>
-
-        <div class="topbar-right">
-          <span class="date-label" id="currentDate"></span>
-
-          <div class="profile-area">
-            <div class="top-avatar">G</div>
-            <span class="profile-name">Geetha Lakshmi</span>
-          </div>
-
-          <button
-            class="logout-button"
-            id="logoutButton"
-            type="button"
-            aria-label="Log out"
-            title="Log out"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 17l5-5-5-5"></path>
-              <path d="M15 12H3"></path>
-              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
-            </svg>
-          </button>
-        </div>
-      </header>
+      <header class="topbar" id="appTopbar"></header>
 
       <!-- WELCOME HERO BANNER -->
       <section class="welcome-section">
         <div class="welcome-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            YOUR PERSONAL LEARNING SPACE
+            ACTIVITY &amp; PROGRESS DASHBOARD
           </div>
-
-          <h1>Welcome back, Geetha<span>.</span></h1>
-
+          <h1>Welcome back, <span id="welcomeName">Learner</span><span>.</span></h1>
           <p>
-            Every learner has a unique trajectory. Discover your strengths,
-            target areas needing improvement, and unlock your personalized path.
+            Track all of your learning activities, resume unfinished sessions, view evaluation results, or restart past topics as new attempts.
           </p>
-
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="assessment.html" class="welcome-button">
-              <span>Start Competency Diagnostic</span>
-              <i class="fa-solid fa-arrow-right"></i>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="step2.html#home" class="welcome-button">
+              <span>Go to Home</span>
+              <i class="fa-solid fa-house"></i>
             </a>
-            <a href="#learning-path" class="welcome-button" style="background: rgba(255,255,255,0.85); color: var(--purple-dark); border-color: #d7c5ed;">
-              <span>View Learning Path</span>
-              <i class="fa-solid fa-route"></i>
-            </a>
+            <button type="button" id="dashResetDemoBtn" class="welcome-button" style="background:rgba(255,255,255,0.88);color:var(--purple-dark);border-color:#d7c5ed;">
+              <span>Reset Demo Data</span>
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
           </div>
         </div>
 
-        <!-- Ambient Orbital Art -->
         <div class="welcome-art" aria-hidden="true">
           <div class="art-orbit orbit-one"></div>
           <div class="art-orbit orbit-two"></div>
           <div class="art-center">
-            <i class="fa-solid fa-graduation-cap" style="font-size: 28px;"></i>
+            <i class="fa-solid fa-chart-line" style="font-size:28px;"></i>
           </div>
           <span class="art-star star-one">✦</span>
           <span class="art-star star-two">✧</span>
-          <span class="art-dot dot-one"></span>
-          <span class="art-dot dot-two"></span>
         </div>
       </section>
 
-      <!-- FOUR SUMMARY METRIC CARDS -->
-      <section class="stats-grid" aria-label="Learning summary">
-
+      <!-- FIVE ACTIVITY SUMMARY CARDS -->
+      <section class="stats-grid-5" aria-label="Activity summary">
         <article class="stat-card">
           <div class="stat-top">
-            <span class="stat-label">Concepts assessed</span>
+            <span class="stat-label">Total Activities</span>
             <span class="stat-icon purple-icon"><i class="fa-solid fa-layer-group"></i></span>
           </div>
-          <div class="stat-number">08</div>
-          <p class="stat-foot">
-            <span class="mini-dot purple-dot"></span>
-            Evaluated competencies
-          </p>
+          <div class="stat-number" id="countTotal">00</div>
+          <p class="stat-foot"><span class="mini-dot purple-dot"></span> All attempts</p>
         </article>
 
         <article class="stat-card">
           <div class="stat-top">
-            <span class="stat-label">Concepts mastered</span>
+            <span class="stat-label">Completed</span>
             <span class="stat-icon lavender-icon"><i class="fa-solid fa-circle-check"></i></span>
           </div>
-          <div class="stat-number">03</div>
-          <p class="stat-foot">
-            <span class="mini-dot lavender-dot"></span>
-            Proficient areas
-          </p>
+          <div class="stat-number" id="countCompleted">00</div>
+          <p class="stat-foot"><span class="mini-dot lavender-dot"></span> Finished 100%</p>
         </article>
 
         <article class="stat-card">
           <div class="stat-top">
-            <span class="stat-label">Needs practice</span>
-            <span class="stat-icon blush-icon"><i class="fa-solid fa-bullseye"></i></span>
+            <span class="stat-label">In Progress</span>
+            <span class="stat-icon purple-icon"><i class="fa-solid fa-spinner"></i></span>
           </div>
-          <div class="stat-number">02</div>
-          <p class="stat-foot">
-            <span class="mini-dot blush-dot"></span>
-            Priority growth targets
-          </p>
+          <div class="stat-number" id="countInProgress">00</div>
+          <p class="stat-foot"><span class="mini-dot purple-dot"></span> Active sessions</p>
         </article>
 
-        <article class="stat-card streak-card">
+        <article class="stat-card">
           <div class="stat-top">
-            <span class="stat-label">Learning streak</span>
-            <span class="stat-icon taupe-icon"><i class="fa-solid fa-fire"></i></span>
+            <span class="stat-label">Pending</span>
+            <span class="stat-icon taupe-icon"><i class="fa-regular fa-clock"></i></span>
           </div>
-          <div class="stat-number">04 <small>days</small></div>
-
-          <div class="streak-days" aria-label="Weekly activity">
-            <span class="day completed">M</span>
-            <span class="day completed">T</span>
-            <span class="day completed">W</span>
-            <span class="day today">T</span>
-            <span class="day">F</span>
-            <span class="day">S</span>
-            <span class="day">S</span>
-          </div>
+          <div class="stat-number" id="countPending">00</div>
+          <p class="stat-foot"><span class="mini-dot purple-dot"></span> Created, not started</p>
         </article>
 
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Cancelled</span>
+            <span class="stat-icon blush-icon"><i class="fa-solid fa-ban"></i></span>
+          </div>
+          <div class="stat-number" id="countCancelled">00</div>
+          <p class="stat-foot"><span class="mini-dot blush-dot"></span> Explicitly cancelled</p>
+        </article>
       </section>
 
-      <!-- LEARNING PATH + CONCEPT MASTERY -->
-      <div class="dash-grid">
-
-        <section class="panel" id="learning-path" aria-labelledby="pathTitle">
-          <div class="panel-head">
-            <div>
-              <p class="panel-kicker">YOUR NEXT BEST STEPS</p>
-              <h2 id="pathTitle">Learning path</h2>
-            </div>
-            <a class="panel-link" href="assessment.html">Reassess <i class="fa-solid fa-arrow-right"></i></a>
+      <!-- ACTIVITY HISTORY TABLE -->
+      <section class="panel section-gap" aria-labelledby="activitiesTitle">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">YOUR LEARNING HISTORY</p>
+            <h2 id="activitiesTitle">All Learning Activities</h2>
           </div>
+          <div class="filter-tabs" id="statusFilterTabs" role="tablist" aria-label="Filter activities by status">
+            <button type="button" class="filter-tab active" data-filter="All">All</button>
+            <button type="button" class="filter-tab" data-filter="In Progress">In Progress</button>
+            <button type="button" class="filter-tab" data-filter="Pending">Pending</button>
+            <button type="button" class="filter-tab" data-filter="Completed">Completed</button>
+            <button type="button" class="filter-tab" data-filter="Cancelled">Cancelled</button>
+          </div>
+        </div>
 
-          <ol class="path-steps">
-            <li class="path-step done">
-              <span class="step-num"><i class="fa-solid fa-check"></i></span>
-              <div>
-                <h3>Variables &amp; data types</h3>
-                <p>Foundation completed</p>
-              </div>
-              <span class="step-state">MASTERED</span>
-            </li>
-            <li class="path-step current">
-              <span class="step-num">2</span>
-              <div>
-                <h3>Functions &amp; Scope</h3>
-                <p>62% understood · ~25 mins left</p>
-              </div>
-              <a class="mini-btn" href="assessment.html">Continue</a>
-            </li>
-            <li class="path-step">
-              <span class="step-num">3</span>
-              <div>
-                <h3>Arrays &amp; Iteration</h3>
-                <p>Builds directly on functions</p>
-              </div>
-              <span class="step-state">UP NEXT</span>
-            </li>
-            <li class="path-step">
-              <span class="step-num">4</span>
-              <div>
-                <h3>Recursion &amp; Trees</h3>
-                <p>Priority concepts to strengthen</p>
-              </div>
-              <span class="step-state">LATER</span>
-            </li>
-          </ol>
-        </section>
+        <div id="activityTableContainer"></div>
+      </section>
 
+      <!-- CONCEPT MASTERY + WEEKLY ACTIVITY -->
+      <div class="dash-grid section-gap">
         <section class="panel" id="concept-map" aria-labelledby="conceptTitle">
           <div class="panel-head">
             <div>
               <p class="panel-kicker">CONCEPT-LEVEL VIEW</p>
-              <h2 id="conceptTitle">Concept mastery</h2>
+              <h2 id="conceptTitle">Concept Mastery</h2>
             </div>
-            <a class="panel-link" href="assessment.html">Test Gaps <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="panel-link" href="step2.html#learning-path">Learning Path <i class="fa-solid fa-arrow-right"></i></a>
           </div>
-
-          <ul class="concept-list">
-            <li class="concept-row"><span class="concept-name">Variables</span><div class="bar"><span class="fill high" style="--w:92%"></span></div><span class="concept-pct">92%</span></li>
-            <li class="concept-row"><span class="concept-name">Data types</span><div class="bar"><span class="fill high" style="--w:88%"></span></div><span class="concept-pct">88%</span></li>
-            <li class="concept-row"><span class="concept-name">Conditionals</span><div class="bar"><span class="fill high" style="--w:84%"></span></div><span class="concept-pct">84%</span></li>
-            <li class="concept-row"><span class="concept-name">Loops</span><div class="bar"><span class="fill" style="--w:68%"></span></div><span class="concept-pct">68%</span></li>
-            <li class="concept-row"><span class="concept-name">Functions</span><div class="bar"><span class="fill" style="--w:62%"></span></div><span class="concept-pct">62%</span></li>
-            <li class="concept-row"><span class="concept-name">Arrays</span><div class="bar"><span class="fill" style="--w:57%"></span></div><span class="concept-pct">57%</span></li>
-            <li class="concept-row"><span class="concept-name">Recursion</span><div class="bar"><span class="fill low" style="--w:38%"></span></div><span class="concept-pct">38%</span></li>
-            <li class="concept-row"><span class="concept-name">Trees</span><div class="bar"><span class="fill low" style="--w:31%"></span></div><span class="concept-pct">31%</span></li>
-          </ul>
-
-          <div class="legend">
-            <span><i class="mini-dot purple-dot"></i> Mastered</span>
-            <span><i class="mini-dot lavender-dot"></i> In progress</span>
-            <span><i class="mini-dot blush-dot"></i> Needs improvement</span>
-          </div>
+          <ul class="concept-list" id="conceptList"></ul>
         </section>
-      </div>
 
-      <!-- PROGRESS + PRIORITY -->
-      <div class="dash-grid" id="my-progress">
-
-        <section class="panel" aria-labelledby="weekTitle">
+        <section class="panel" id="my-progress" aria-labelledby="weekTitle">
           <div class="panel-head">
             <div>
               <p class="panel-kicker">MY PROGRESS</p>
-              <h2 id="weekTitle">This week's activity</h2>
+              <h2 id="weekTitle">This Week's Activity</h2>
             </div>
           </div>
-
-          <div class="week-chart" role="img" aria-label="Minutes studied per day: Monday 25, Tuesday 40, Wednesday 30, Thursday 20, Friday to Sunday none yet">
-            <div class="week-col"><span class="week-min">25</span><span class="week-bar" style="--h:62%"></span><span class="week-day">M</span></div>
-            <div class="week-col"><span class="week-min">40</span><span class="week-bar" style="--h:100%"></span><span class="week-day">T</span></div>
-            <div class="week-col"><span class="week-min">30</span><span class="week-bar" style="--h:75%"></span><span class="week-day">W</span></div>
-            <div class="week-col"><span class="week-min">20</span><span class="week-bar today" style="--h:50%"></span><span class="week-day">T</span></div>
-            <div class="week-col"><span class="week-min">–</span><span class="week-bar empty" style="--h:6%"></span><span class="week-day">F</span></div>
-            <div class="week-col"><span class="week-min">–</span><span class="week-bar empty" style="--h:6%"></span><span class="week-day">S</span></div>
-            <div class="week-col"><span class="week-min">–</span><span class="week-bar empty" style="--h:6%"></span><span class="week-day">S</span></div>
-          </div>
-
-          <p class="week-total"><strong>115 minutes</strong> studied so far this week</p>
-        </section>
-
-        <section class="panel" aria-labelledby="priorityTitle">
-          <div class="panel-head">
-            <div>
-              <p class="panel-kicker">FOCUS AREAS</p>
-              <h2 id="priorityTitle">Priority concepts</h2>
-            </div>
-          </div>
-
-          <div class="priority-list">
-            <div class="priority-item">
-              <span class="priority-icon"><i class="fa-solid fa-code-merge"></i></span>
-              <div>
-                <h3>Recursion</h3>
-                <p>38% · Recommended prerequisite: Functions</p>
-              </div>
-              <a class="mini-btn" href="assessment.html">Diagnostic</a>
-            </div>
-            <div class="priority-item">
-              <span class="priority-icon"><i class="fa-solid fa-sitemap"></i></span>
-              <div>
-                <h3>Trees &amp; Hierarchies</h3>
-                <p>31% · Recommended prerequisite: Recursion</p>
-              </div>
-              <a class="mini-btn" href="assessment.html">Diagnostic</a>
-            </div>
-          </div>
-
-          <p class="tip"><strong>Adaptive Recommendation:</strong> Strengthening Functions will make both of these significantly easier.</p>
+          <div class="week-chart" id="weekChart" role="img" aria-label="Minutes studied per day this week"></div>
+          <p class="week-total" id="weekTotal"><strong>0 minutes</strong> studied so far this week</p>
         </section>
       </div>
-
-      <!-- RESOURCES -->
-      <section class="panel section-gap" id="resources" aria-labelledby="resTitle">
-        <div class="panel-head">
-          <div>
-            <p class="panel-kicker">RECOMMENDED FOR YOU</p>
-            <h2 id="resTitle">Resources</h2>
-          </div>
-        </div>
-
-        <div class="resource-grid">
-          <a class="resource-card" href="assessment.html">
-            <span class="resource-icon"><i class="fa-solid fa-book-open"></i></span>
-            <span class="resource-type">ARTICLE · 8 MIN</span>
-            <h3>Functions, explained visually</h3>
-            <p>Close your Functions gap with worked examples and interactive diagrams.</p>
-          </a>
-          <a class="resource-card" href="assessment.html">
-            <span class="resource-icon"><i class="fa-solid fa-play"></i></span>
-            <span class="resource-type">VIDEO · 12 MIN</span>
-            <h3>Recursion step by step</h3>
-            <p>Follow the call stack and stack frames one execution step at a time.</p>
-          </a>
-          <a class="resource-card" href="assessment.html">
-            <span class="resource-icon"><i class="fa-solid fa-pen-to-square"></i></span>
-            <span class="resource-type">DIAGNOSTIC · 10 QUESTIONS</span>
-            <h3>Arrays practice set</h3>
-            <p>Reinforce what you know with real-time adaptive feedback.</p>
-          </a>
-        </div>
-      </section>
-
     </main>
   </div>
 
+  <!-- Results / Confirmation Modal -->
+  <div class="modal-backdrop" id="dashModal" hidden>
+    <div class="modal-card" id="dashModalContent"></div>
+  </div>
+
   <script>
-    document.getElementById("currentDate").textContent =
-      new Intl.DateTimeFormat("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      }).format(new Date());
+    document.addEventListener("DOMContentLoaded", () => {
+      const esc = AdaptlyShell.escapeHTML;
+      const modal = document.getElementById("dashModal");
+      const modalContent = document.getElementById("dashModalContent");
+      let activeFilter = "All";
 
-    const sidebar = document.getElementById("sidebar");
-    const menuButton = document.getElementById("menuButton");
-
-    if (menuButton && sidebar) {
-      menuButton.addEventListener("click", () => {
-        const isOpen = sidebar.classList.toggle("sidebar-open");
-        menuButton.setAttribute("aria-expanded", String(isOpen));
-      });
-    }
-
-    document.addEventListener("click", event => {
-      if (
-        window.innerWidth <= 760 &&
-        sidebar.classList.contains("sidebar-open") &&
-        !sidebar.contains(event.target) &&
-        !menuButton.contains(event.target)
-      ) {
-        sidebar.classList.remove("sidebar-open");
-        menuButton.setAttribute("aria-expanded", "false");
+      function showModal(html) {
+        modalContent.innerHTML = html;
+        modal.hidden = false;
       }
-    });
 
-    const logoutBtn = document.getElementById("logoutButton");
-    if (logoutBtn) {
-      logoutBtn.addEventListener("click", () => {
-        sessionStorage.removeItem("adaptly_logged_in");
-        window.location.href = "index.html";
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
       });
-    }
 
-    const spyTargets = ["learning-path", "concept-map", "my-progress", "resources"]
-      .map(id => document.getElementById(id))
-      .filter(Boolean);
+      function statusBadgeClass(status) {
+        if (status === "Completed") return "status-completed";
+        if (status === "Cancelled") return "status-cancelled";
+        if (status === "Pending") return "status-pending";
+        return "status-in-progress";
+      }
 
-    function setActive(id, label) {
-      document.querySelectorAll(".sidebar-nav a.nav-item").forEach(item => {
-        const href = item.getAttribute("href");
-        if (href && href.startsWith("#")) {
-          item.classList.toggle("active", href === "#" + id);
-        } else if (href === "dashboard.html" && id === "home") {
-          item.classList.add("active");
+      function formatDate(iso) {
+        if (!iso) return "—";
+        try {
+          return new Intl.DateTimeFormat("en-IN", {
+            day: "numeric", month: "short", year: "numeric",
+            hour: "2-digit", minute: "2-digit"
+          }).format(new Date(iso));
+        } catch (_) {
+          return iso.slice(0, 10);
         }
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function renderDashboard() {
+        AdaptlyShell.renderSidebar("dashboard", null);
+        AdaptlyShell.renderTopbar("Dashboard", null);
+
+        const data = AdaptlyUser.getOrInitData();
+        const fullName = (data.name || AdaptlyUser.currentName() || "Learner").trim();
+        const firstName = fullName.split(/\s+/)[0] || fullName;
+        document.getElementById("welcomeName").textContent = firstName;
+
+        const stats = AdaptlyUser.computeStats(data);
+        const counts = stats.activityCounts;
+        document.getElementById("countTotal").textContent = pad2(counts.total);
+        document.getElementById("countCompleted").textContent = pad2(counts.completed);
+        document.getElementById("countInProgress").textContent = pad2(counts.inProgress);
+        document.getElementById("countPending").textContent = pad2(counts.pending);
+        document.getElementById("countCancelled").textContent = pad2(counts.cancelled);
+
+        renderActivityTable(data.activities || []);
+        renderConceptMastery(stats.conceptMastery || []);
+        renderWeekChart(data.weekActivity || [0, 0, 0, 0, 0, 0, 0]);
+      }
+
+      function renderActivityTable(activities) {
+        const container = document.getElementById("activityTableContainer");
+        const filtered = activeFilter === "All"
+          ? activities
+          : activities.filter(a => a.status === activeFilter);
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state" style="margin-top:14px;">
+              <i class="fa-solid fa-folder-open"></i>
+              <h3>${activities.length === 0 ? "No learning activities yet" : `No ${esc(activeFilter)} activities`}</h3>
+              <p>${activities.length === 0
+                ? "Start a Topic, Upload Study Material, or Job Role Preparation from Home to see your progress tracked here."
+                : "Try another status filter or start a new learning activity from Home."}</p>
+              <a href="step2.html#home" class="btn btn-primary">Go to Home</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="activity-table">
+              <thead>
+                <tr>
+                  <th>Activity Name</th>
+                  <th>Learning Mode</th>
+                  <th>Started Date</th>
+                  <th>Last Updated</th>
+                  <th>Progress</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(act => {
+                  const pct = AdaptlyUser.computeActivityProgress(act);
+                  const attemptTag = act.attemptNumber > 1 ? ` <span class="option-badge">#${act.attemptNumber}</span>` : "";
+
+                  let actionsHtml = "";
+                  if (act.status === "Pending" || act.status === "In Progress") {
+                    actionsHtml = `
+                      <a href="step2.html#activity/${esc(act.id)}" class="btn btn-primary btn-sm">Continue</a>
+                      <button type="button" class="btn btn-danger btn-sm" data-cancel-act="${esc(act.id)}">Cancel</button>
+                    `;
+                  } else if (act.status === "Completed") {
+                    actionsHtml = `
+                      <button type="button" class="btn btn-secondary btn-sm" data-results-act="${esc(act.id)}">View Results</button>
+                      <button type="button" class="btn btn-primary btn-sm" data-restart-act="${esc(act.id)}">Restart</button>
+                    `;
+                  } else {
+                    actionsHtml = `
+                      <button type="button" class="btn btn-primary btn-sm" data-restart-act="${esc(act.id)}">Restart</button>
+                    `;
+                  }
+
+                  return `
+                    <tr>
+                      <td><strong>${esc(act.title)}</strong>${attemptTag}</td>
+                      <td>${esc(act.mode)}</td>
+                      <td>${formatDate(act.startedAt)}</td>
+                      <td>${formatDate(act.updatedAt)}</td>
+                      <td style="min-width:120px;">
+                        <div style="font-weight:700;font-size:12px;margin-bottom:4px;">${pct}%</div>
+                        <div class="sidebar-activity-bar"><span class="sidebar-activity-fill" style="width:${pct}%"></span></div>
+                      </td>
+                      <td><span class="status-badge ${statusBadgeClass(act.status)}">${esc(act.status)}</span></td>
+                      <td><div class="table-actions">${actionsHtml}</div></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        container.querySelectorAll("[data-cancel-act]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-cancel-act");
+            const act = AdaptlyUser.getActivity(id);
+            showModal(`
+              <h3 style="margin-bottom:8px;">Cancel activity?</h3>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">
+                Are you sure you want to cancel <strong>${esc(act ? act.title : "")}</strong>? It will remain in your history as Cancelled.
+              </p>
+              <div style="display:flex;justify-content:flex-end;gap:10px;">
+                <button type="button" class="btn btn-secondary" id="mKeepBtn">Keep</button>
+                <button type="button" class="btn btn-danger" id="mCancelBtn">Cancel Activity</button>
+              </div>
+            `);
+            document.getElementById("mKeepBtn").addEventListener("click", closeModal);
+            document.getElementById("mCancelBtn").addEventListener("click", () => {
+              AdaptlyUser.cancelActivity(id);
+              closeModal();
+              renderDashboard();
+            });
+          });
+        });
+
+        container.querySelectorAll("[data-restart-act]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-restart-act");
+            const newAct = AdaptlyUser.restartActivity(id);
+            if (newAct) {
+              window.location.href = `step2.html#activity/${newAct.id}`;
+            }
+          });
+        });
+
+        container.querySelectorAll("[data-results-act]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const act = AdaptlyUser.getActivity(btn.getAttribute("data-results-act"));
+            if (!act) return;
+            const ev = act.reassessmentEvaluation || act.evaluation;
+            showModal(`
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3>${esc(act.title)} — Results</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="mCloseBtn">Close</button>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+                Mode: <strong>${esc(act.mode)}</strong> · Completed steps: ${act.completedSteps.length}/${act.steps.length}
+              </p>
+              ${!ev ? `<p>Activity completed! No assessment questions were recorded in this session.</p>` : `
+                <p style="margin-bottom:12px;">Latest Score: <strong>${ev.score}/${ev.total} (${ev.pct}%)</strong></p>
+                <ul class="concept-list">
+                  ${(ev.conceptScores || []).map(c => `
+                    <li class="concept-row">
+                      <span class="concept-name">${esc(c.name)}</span>
+                      <div class="bar"><span class="fill ${c.pct >= 80 ? "high" : c.pct < 60 ? "low" : ""}" style="--w:${c.pct}%"></span></div>
+                      <span class="concept-pct">${c.pct}%</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              `}
+            `);
+            document.getElementById("mCloseBtn").addEventListener("click", closeModal);
+          });
+        });
+      }
+
+      function renderConceptMastery(concepts) {
+        const list = document.getElementById("conceptList");
+        if (!concepts.length) {
+          list.innerHTML = `<li class="concept-row"><span class="concept-name" style="width:auto;color:var(--muted);">Complete an assessment to view concept-level mastery.</span></li>`;
+          return;
+        }
+        list.innerHTML = concepts.slice(0, 8).map(c => {
+          const cls = c.pct >= 80 ? "fill high" : c.pct < 60 ? "fill low" : "fill";
+          return `
+            <li class="concept-row">
+              <span class="concept-name">${esc(c.name)}</span>
+              <div class="bar"><span class="${cls}" style="--w:${c.pct}%"></span></div>
+              <span class="concept-pct">${c.pct}%</span>
+            </li>
+          `;
+        }).join("");
+      }
+
+      function renderWeekChart(weekMins) {
+        const chart = document.getElementById("weekChart");
+        const totalEl = document.getElementById("weekTotal");
+        const todayIdx = AdaptlyUser.todayIndex();
+        const labels = ["M", "T", "W", "T", "F", "S", "S"];
+        const maxMins = Math.max(30, ...weekMins);
+        const total = weekMins.reduce((s, m) => s + (m || 0), 0);
+
+        chart.innerHTML = weekMins.map((mins, idx) => {
+          const isToday = idx === todayIdx;
+          const has = mins > 0;
+          const h = has ? Math.max(12, Math.round((mins / maxMins) * 100)) : 6;
+          const cls = has ? (isToday ? "week-bar today" : "week-bar") : (isToday ? "week-bar today empty" : "week-bar empty");
+          return `
+            <div class="week-col">
+              <span class="week-min">${has ? mins : "–"}</span>
+              <span class="${cls}" style="--h:${h}%"></span>
+              <span class="week-day">${labels[idx]}</span>
+            </div>
+          `;
+        }).join("");
+
+        totalEl.innerHTML = `<strong>${total} minutes</strong> studied so far this week`;
+      }
+
+      document.getElementById("statusFilterTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-filter]");
+        if (!tab) return;
+        activeFilter = tab.getAttribute("data-filter");
+        document.querySelectorAll("#statusFilterTabs .filter-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderActivityTable(AdaptlyUser.getActivities());
       });
-      const crumb = document.getElementById("crumbCurrent");
-      if (crumb) crumb.textContent = label;
-    }
 
-    const labels = {
-      home: "Home",
-      "learning-path": "Learning Path",
-      "concept-map": "Concept Map",
-      "my-progress": "My Progress",
-      resources: "Resources"
-    };
-
-    function onScroll() {
-      let current = "home";
-      spyTargets.forEach(el => {
-        if (el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = el.id;
+      document.getElementById("dashResetDemoBtn").addEventListener("click", () => {
+        showModal(`
+          <h3 style="margin-bottom:8px;">Reset demonstration data?</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">
+            This clears all activities, progress, and assessment history for the currently logged-in test user.
+          </p>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-secondary" id="mCancelReset">Cancel</button>
+            <button type="button" class="btn btn-danger" id="mConfirmReset">Reset Data</button>
+          </div>
+        `);
+        document.getElementById("mCancelReset").addEventListener("click", closeModal);
+        document.getElementById("mConfirmReset").addEventListener("click", () => {
+          AdaptlyUser.resetUserData();
+          closeModal();
+          renderDashboard();
+        });
       });
-      setActive(current, labels[current]);
-    }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+      renderDashboard();
+    });
   </script>
 </body>
 </html>

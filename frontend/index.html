@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +9,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="css/login.css" />
 </head>
+
 <body>
-<main class="page">
+  <main class="page">
 
     <!-- Left: Brand and welcome section -->
     <section class="intro">
@@ -96,30 +100,16 @@
           <div class="form-group" id="nameGroup" hidden>
             <label for="fullName">Full name</label>
 
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              minlength="2"
-              maxlength="80"
-            />
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name"
+              minlength="2" maxlength="80" />
           </div>
 
           <!-- Email -->
           <div class="form-group">
             <label for="email">Email address</label>
 
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              maxlength="254"
-              required
-            />
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+              maxlength="254" required />
           </div>
 
           <!-- Password -->
@@ -133,21 +123,11 @@
             </div>
 
             <div class="password-wrapper">
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-              />
+              <input type="password" id="password" name="password" placeholder="Enter your password"
+                autocomplete="current-password" />
 
-              <button
-                type="button"
-                class="toggle-password"
-                id="togglePassword"
-                aria-label="Show password"
-                aria-controls="password"
-              >
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password"
+                aria-controls="password">
                 Show
               </button>
             </div>
@@ -163,43 +143,24 @@
             <label for="confirmPassword">Confirm password</label>
 
             <div class="password-wrapper">
-              <input
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                placeholder="Re-enter your password"
-                autocomplete="new-password"
-              />
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password"
+                autocomplete="new-password" />
 
-              <button
-                type="button"
-                class="toggle-password"
-                id="toggleConfirmPassword"
-                aria-label="Show confirmation password"
-                aria-controls="confirmPassword"
-              >
+              <button type="button" class="toggle-password" id="toggleConfirmPassword"
+                aria-label="Show confirmation password" aria-controls="confirmPassword">
                 Show
               </button>
             </div>
           </div>
 
           <!-- Submit -->
-          <button
-            type="submit"
-            class="button"
-            id="submitButton"
-          >
+          <button type="submit" class="button" id="submitButton">
             <span id="submitButtonText">Log in to Adaptly</span>
             <span class="button-arrow" id="buttonArrow">→</span>
           </button>
 
           <!-- Status and validation messages -->
-          <p
-            class="form-message"
-            id="formMessage"
-            aria-live="polite"
-            role="status"
-          ></p>
+          <p class="form-message" id="formMessage" aria-live="polite" role="status"></p>
 
         </form>
 
@@ -227,7 +188,7 @@
   </main>
 
   <script>
-document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", () => {
       // ==========================================
       // ELEMENTS
       // ==========================================
@@ -656,6 +617,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             sessionStorage.setItem("adaptly_logged_in", "true");
             sessionStorage.setItem("adaptly_user_name", account.name || "");
+            sessionStorage.setItem("adaptly_user_email", email);
 
             showMessage(
               "Login successful! Continuing to your learning overview...",
@@ -694,7 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           showMessage(
             error.message ||
-              "Something went wrong. Please try again.",
+            "Something went wrong. Please try again.",
             "error"
           );
 
@@ -714,4 +676,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   </script>
 </body>
+
 </html>
